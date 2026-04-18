@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Gacha Machine</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #f5c89a;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100dvh;
+      overflow: hidden;
+      font-family: 'Courier New', monospace;
+    }
+
+    #canvas-wrapper {
+      position: relative;
+    }
+
+    canvas {
+      display: block;
+    }
+
+    /* ROTATE button — absolute, repositioned by JS */
+    #btn-rotate {
+      position: absolute;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: transparent;
+      border: 3px solid #fff;
+      color: #fff;
+      font-family: 'Courier New', monospace;
+      font-size: 9px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-transform: uppercase;
+      transition: background 0.15s, transform 0.1s;
+      pointer-events: all;
+    }
+    #btn-rotate:hover { background: rgba(255,255,255,0.15); }
+    #btn-rotate:active { transform: scale(0.92); }
+    #btn-rotate:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    /* Hide Inside toggle */
+    #btn-hide {
+      position: absolute;
+      padding: 4px 10px;
+      background: rgba(255,180,100,0.85);
+      border: 1px solid #c47a2a;
+      border-radius: 4px;
+      color: #3a2000;
+      font-family: 'Courier New', monospace;
+      font-size: 10px;
+      cursor: pointer;
+      letter-spacing: 1px;
+    }
+    #btn-hide:hover { background: rgba(255,200,130,0.95); }
+
+    /* Reveal overlay */
+    #ui-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(30, 15, 5, 0.88);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    #ui-overlay.visible {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    #reveal-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      transform: scale(0.5);
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    #ui-overlay.visible #reveal-card { transform: scale(1); }
+
+    #reveal-rarity-badge {
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 3px;
+      padding: 4px 14px;
+      border-radius: 12px;
+      color: #1a1a2e;
+      text-transform: uppercase;
+    }
+
+    #reveal-art {
+      border: 3px solid rgba(255,255,255,0.3);
+      border-radius: 12px;
+      background: rgba(255,255,255,0.05);
+    }
+
+    #reveal-name {
+      color: #fff;
+      font-size: 20px;
+      letter-spacing: 2px;
+      text-align: center;
+      text-shadow: 0 0 20px rgba(255,220,100,0.5);
+    }
+
+    #reveal-stars {
+      font-size: 22px;
+      letter-spacing: 4px;
+    }
+
+    #reveal-hint {
+      color: rgba(255,255,255,0.5);
+      font-size: 10px;
+      letter-spacing: 3px;
+      margin-top: 8px;
+    }
+
+    #reveal-bg-cards {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .bg-card {
+      position: absolute;
+      border-radius: 4px;
+      border: 2px solid rgba(255,255,255,0.6);
+    }
+  </style>
+</head>
+<body>
+  <div id="canvas-wrapper">
+    <canvas id="gameCanvas"></canvas>
+    <button id="btn-rotate">ROTATE</button>
+    <button id="btn-hide">Hide Inside</button>
+  </div>
+
+  <div id="ui-overlay">
+    <div id="reveal-bg-cards"></div>
+    <div id="reveal-card">
+      <div id="reveal-rarity-badge">COMMON</div>
+      <canvas id="reveal-art" width="200" height="200"></canvas>
+      <h1 id="reveal-name">YOU GOT A NEKO!</h1>
+      <div id="reveal-stars">★</div>
+      <p id="reveal-hint">CLICK TO CLOSE</p>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
